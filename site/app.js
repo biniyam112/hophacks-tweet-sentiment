@@ -277,8 +277,8 @@ renderers["c-owls"] = () => {
     annotations.push({ x: r.night, y: yy, ax: r.day, ay: yy, axref: "x", ayref: "y", showarrow: true, arrowhead: 2, arrowsize: 1.1, arrowwidth: 1.5, arrowcolor: partyColor(r.party), standoff: 9, startstandoff: 9, text: "" });
   });
   const gapMid = owls.length - 1 + (GAP + 1) / 2, top = -1, bottom = ypos[ypos.length - 1] + 0.7;
-  annotations.push({ x: 0.5, y: top + 0.15, xref: "paper", text: "NIGHT OWLS — angrier after dark", showarrow: false, font: { size: 11, color: C.muted, family: FONT.family } });
-  annotations.push({ x: 0.5, y: gapMid, xref: "paper", text: "MORNING PEOPLE — angrier by day", showarrow: false, font: { size: 11, color: C.muted, family: FONT.family } });
+  annotations.push({ x: 0.5, y: top + 0.15, xref: "paper", text: "ANGRIER AFTER DARK", showarrow: false, font: { size: 11, color: C.muted, family: FONT.family } });
+  annotations.push({ x: 0.5, y: gapMid, xref: "paper", text: "ANGRIER BY DAY", showarrow: false, font: { size: 11, color: C.muted, family: FONT.family } });
   Plotly.newPlot("c-owls", traces, layout({
     hovermode: "closest", margin: { l: 10, r: 24, t: 48, b: 44 },
     legend: { orientation: "h", x: 0, y: 1.14, font: { size: 12 } },
