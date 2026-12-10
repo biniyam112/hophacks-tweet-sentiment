@@ -359,7 +359,7 @@ renderers["c-loudest"] = () => {
     { type: "bar", orientation: "h", y, x: angry, name: "angry", marker: { color: isB.map((b) => (b ? "#e34948" : C.rep)), opacity: isB.map((b) => (b ? 1 : 0.85)) },
       customdata: cd, hovertemplate: hover },
     { type: "bar", orientation: "h", y, x: calm, name: "not angry", marker: { color: isB.map((b) => (b ? C.dem : C.grid)) },
-      text: M.map((m, i) => (isB[i] ? `<b>${Math.round(m.p * 100)}% angry — the prolific optimist</b>` : `${Math.round(m.p * 100)}% angry`)),
+      text: M.map((m, i) => (isB[i] ? `<b>${Math.round(m.p * 100)}% angry, well below average</b>` : `${Math.round(m.p * 100)}% angry`)),
       textposition: "outside", textfont: { color: isB.map((b) => (b ? C.dem : C.ink2)), size: 12 }, cliponaxis: false,
       customdata: cd, hovertemplate: hover },
   ], layout({ barmode: "stack", bargap: 0.28, hovermode: "closest", margin: { l: 10, r: 170, t: 8, b: 52 },
