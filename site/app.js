@@ -402,7 +402,7 @@ renderers["c-unity-mirror"] = () => {
 
 renderers["c-unity-distance"] = () => {
   const U = D.unity.distance;
-  const notes = { 2017: "anger", 2020: "COVID: closest since 2011", 2021: "optimism", 2025: "disgust" };
+  const notes = { 2017: "anger", 2020: "COVID: closest since 2016", 2021: "optimism", 2025: "disgust" };
   Plotly.newPlot("c-unity-distance", [
     { x: U.year, y: U.d, type: "scatter", mode: "lines+markers", line: { color: C.ink, width: 2.2 }, marker: { size: 8, color: C.ink },
       fill: "tozeroy", fillcolor: "rgba(11,11,11,0.06)", text: U.gap.map((g, i) => `biggest gap: <b>${g}</b> (${U.sign[i]})`), hovertemplate: "%{x}: distance %{y:.2f}<br>%{text}<extra></extra>", showlegend: false },
