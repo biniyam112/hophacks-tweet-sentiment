@@ -492,14 +492,13 @@ function renderNetworks() {
 
   const S = N.summary, pc = (v) => Math.round(v * 100) + "%";
   document.getElementById("net-rt-stats").textContent =
-    `${S.retweet.tweets.toLocaleString()} retweets of fellow members; ${pc(S.retweet.cross_tweet_share)} cross the aisle, with anger ${S.retweet.anger_cross.toFixed(2)} vs ${S.retweet.anger_same.toFixed(2)} within a party.`;
+    `${S.retweet.tweets.toLocaleString()} retweets of fellow members; ${pc(S.retweet.cross_tweet_share)} cross the aisle. Retweets across the aisle are calmer (anger ${S.retweet.anger_cross.toFixed(2)}) than those within a party (${S.retweet.anger_same.toFixed(2)}).`;
+  // share of cross-party mentions that go to the three most-mentioned members
+  const crossIn = N.nodes.map((n) => n.cross_dot_in).sort((a, b) => b - a), crossTot = crossIn.reduce((a, b) => a + b, 0);
+  const top3 = crossTot ? (crossIn[0] + crossIn[1] + crossIn[2]) / crossTot : 0;
   document.getElementById("net-dot-stats").textContent =
-    `${S.dot.tweets.toLocaleString()} call-outs of fellow members; ${pc(S.dot.cross_tweet_share)} cross the aisle, with anger ${S.dot.anger_cross.toFixed(2)} vs ${S.dot.anger_same.toFixed(2)} within a party.`;
-  const badge = (p) => `<span class="who ${p === "Democrat" ? "Dem" : p === "Republican" ? "Rep" : "both"}">${p[0]}</span>`;
-  const li = (name, party, n, a) => `<li><span>${display(name)} ${badge(party)}</span><span class="n">${n}</span>` +
-    (a == null ? "<span></span>" : `<span class="a${a < 0.35 ? " calm" : ""}">anger ${a.toFixed(2)}</span>`) + "</li>";
-  document.getElementById("net-rods").innerHTML = N.rods.slice(0, 8).map((r) => li(r.name, r.party, r.cross_dot_in, r.cross_dot_anger)).join("");
-  document.getElementById("net-bridges").innerHTML = N.bridges.slice(0, 8).map((r) => li(r.name, r.party, r.cross_rt_in, null)).join("");
+    `${S.dot.tweets.toLocaleString()} mentions of fellow members; ${pc(S.dot.cross_tweet_share)} cross the aisle. Mentions across the aisle are angrier (anger ${S.dot.anger_cross.toFixed(2)}) than those within a party (${S.dot.anger_same.toFixed(2)}). ` +
+    (top3 > 0.5 ? "More than half of them go to just three members." : `${pc(top3)} of them go to just three members.`);
 }
 
 main();
