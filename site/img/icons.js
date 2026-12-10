@@ -10,6 +10,10 @@ window.ICONS = {
       <line x1="24" y1="24" x2="${24+15*Math.cos(r(b))}" y2="${24+15*Math.sin(r(b))}" stroke="${dark?"#fff":"#0b0b0b"}" stroke-width="2" stroke-linecap="round"/>
       <circle cx="24" cy="24" r="2" fill="${dark?"#fff":"#0b0b0b"}"/></svg>`;
   },
+  // the other party holds the White House (a simple columned building)
+  outparty: `<svg viewBox="0 0 48 48" class="ico"><circle cx="24" cy="24" r="22" fill="#f1f0ec" stroke="#c3c2b7"/><path d="M12 20 L24 11 L36 20 Z" fill="#898781"/><rect x="14" y="22" width="3" height="11" fill="#898781"/><rect x="22.5" y="22" width="3" height="11" fill="#898781"/><rect x="31" y="22" width="3" height="11" fill="#898781"/><rect x="11" y="35" width="26" height="3" fill="#898781"/></svg>`,
+  // one specific member (a plain head-and-shoulders figure)
+  member: `<svg viewBox="0 0 48 48" class="ico"><circle cx="24" cy="24" r="22" fill="#f1f0ec" stroke="#c3c2b7"/><circle cx="24" cy="18" r="7" fill="#898781"/><path d="M11 38 Q11 28 24 28 Q37 28 37 38 Z" fill="#898781"/></svg>`,
   silhouette: `<span class="ico unknown">👤</span>`,
   // a coin that spins from an anonymous silhouette to the person's portrait on hover
   portrait: (src, alt) => `<span class="ico coin"><span class="inner"><span class="face front">${window.ICONS.silhouette}</span><span class="face back"><img src="${src}" alt="${alt}"></span></span></span>`,

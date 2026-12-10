@@ -161,7 +161,7 @@ function renderSeismograph() {
     li.innerHTML = `<span class="wk">${p.week}</span><span class="ev">${p.event}</span><span class="ex">+${p.excess.toFixed(2)}</span><span class="who ${p.driven_by}">${p.driven_by}</span>`;
     ol.appendChild(li);
   });
-  const q = s.spikes.find((p) => p.week === "2021-01-04") || s.spikes[0];
+  const q = s.spikes.find((p) => p.week === "2011-07-25") || s.spikes[0];
   document.getElementById("spike-quote").innerHTML = `“${q.example}”<span class="by">— ${q.author}, week of ${q.week}</span>`;
 }
 
@@ -187,7 +187,9 @@ renderers["c-month"] = () => yearCurves("c-month", D.month, "month", [1, 2, 3, 4
 
 renderers["c-cycle"] = () => {
   const cyc = D.cycle.cycles; const keys = Object.keys(cyc).map(Number).sort();
-  const cols = 4, rows = 2, traces = [], lay = layout({ hovermode: "closest", showlegend: false, margin: { l: 44, r: 12, t: 28, b: 40 }, annotations: [], shapes: [] });
+  const cols = 4, rows = 2, traces = [], lay = layout({ hovermode: "closest", showlegend: false, margin: { l: 66, r: 12, t: 28, b: 40 },
+    annotations: [{ xref: "paper", yref: "paper", x: 0, y: 0.5, xanchor: "center", yanchor: "middle", xshift: -50, textangle: -90, showarrow: false,
+      text: "weekly mean anger score", font: { size: 12, color: C.muted } }], shapes: [] });
   keys.forEach((cy, k) => {
     const c = cyc[cy], n = k + 1, sfx = n === 1 ? "" : String(n);
     const xs = c.weeks.map((w) => -w);
@@ -232,8 +234,8 @@ renderers["c-ladder"] = () => {
   const dem = tip(I.dem, "It's a Democrat");
   const night = tip(I.clock(2, 0, true), "It's between midnight and 4 am");
   const work = tip(I.clock(9), "It's working hours, 9 to 5");
-  const trump = tip(I.portrait("img/trump.jpg", "Donald Trump"), "It's Trump's second term");
-  const cvh = tip(I.portrait("img/vanhollen.jpg", "Chris Van Hollen"), "It's Chris Van Hollen");
+  const trump = tip(I.outparty, "Its party is out of the White House");
+  const cvh = tip(I.member, "It's one specific member of Congress");
   const spec = {
     "nothing": [nothing],
     "party = Democrat": [dem],
@@ -295,7 +297,7 @@ renderers["c-statement"] = () => {
   const S = D.statement, T = S.tweets;
   const fmt = (d) => d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
   document.getElementById("st-attrib").textContent =
-    `— ${Math.round(S.p * 100)}% of ${S.n} tweets, ${S.band} Pacific, ${fmt(new Date(S.from))} – ${fmt(new Date(S.to))}`;
+    `${Math.round(S.p * 100)}% of ${S.n} tweets, ${S.band} Pacific, ${fmt(new Date(S.from))} – ${fmt(new Date(S.to))}`;
 
   const strip = document.getElementById("st-strip"), peek = document.getElementById("st-peek"), tally = document.getElementById("st-tally");
   strip.innerHTML = "";

@@ -16,10 +16,13 @@
 <header class="hero">
   <p class="kicker">HopHacks 2026 · Congress on Twitter, 2011–2026</p>
   <h1>What's making US angry?</h1>
-  <p class="lede">A field guide, assembled from <span id="meta-tweets">4.8 million</span> tweets by
-    <span id="meta-members">905</span> members of Congress. We scored every tweet for anger with a model trained on
-    tweets, then asked the obvious questions: <em>when</em>, <em>who</em>, and <em>what for</em>.
-    Some of the answers were not the ones we expected.</p>
+  <p class="lede">A data story written from <span id="meta-tweets">4.8 million</span> posts (tweets) by
+    <span id="meta-members">902</span> members of Congress. Every tweet in the dataset, from 2011 to 2026, was scored for anger
+    using an emotion model trained on tweets. I then asked questions about what predicts anger among members of Congress,
+    who gets angry most, and when. These are estimates of what people post on X and might not represent what the people
+    behind the posts actually feel. Some of the results surprised me.</p>
+  <p class="disclaimer" style="max-width:720px;font-size:14px;margin:14px 0 0;opacity:.75">These results describe what the data and the model show.
+    They don't reflect my personal political views.</p>
 </header>
 
 <main>
@@ -27,28 +30,28 @@
 <!-- ================= CHAPTER 1 ================= -->
 <section class="card" id="ch1">
   <p class="chapter">Chapter 1</p>
-  <h2>It's not you. It's the White House.</h2>
-  <p class="intro">Congress is angrier than it used to be — a lot angrier. But the average hides the mechanism:
-    anger belongs to whichever party just lost the presidency, and each hand-over ratchets the floor a little higher.</p>
+  <h2>The trend</h2>
+  <p class="intro">Congress was more than twice as angry in 2025 compared to 2011. Seeing just the average hides the pattern;
+    anger belongs to whichever party has lost the presidency, and each hand-over pushes the floor a little higher.</p>
   <div class="carousel" data-carousel>
     <div class="slides">
       <figure class="slide">
         <figcaption class="chart-title">Anger doubled, in two steps</figcaption>
         <div class="chart" id="c-year"></div>
         <p class="caption">Mean anger score per tweet, by year. Anger sat below 0.21 through the Obama years, jumped to 0.29 in 2017,
-          and hit 0.44 in 2025 — the angriest year on record. Bars show 95% confidence intervals (they're tiny: each year has 66k–580k tweets).</p>
+          and hit 0.44 in 2025, the angriest year in the dataset. 95% confidence intervals are very tight, with large enough sample sizes (66k–580k tweets per year).</p>
       </figure>
       <figure class="slide">
-        <figcaption class="chart-title">The X: whoever is out of power is angry</figcaption>
+        <figcaption class="chart-title">Whoever is out of power is angry</figcaption>
         <div class="chart" id="c-year-party"></div>
-        <p class="caption">Split by party, the trend becomes a perfect X. Democrats spike when Trump takes office in 2017 and again in 2025;
-          Republicans spike under Biden. The two lines cross at every inauguration.</p>
+        <p class="caption">Split by party, the trend becomes an X-shaped chart. Democrats spike when Trump takes office in 2017 and again in 2025;
+          Republicans spike under Biden. The two lines trade places around each change of president.</p>
       </figure>
       <figure class="slide">
-        <figcaption class="chart-title">Same rule, four presidencies</figcaption>
+        <figcaption class="chart-title">Four presidents: the rule starts with Trump</figcaption>
         <div class="chart" id="c-outparty"></div>
-        <p class="caption">Under Obama both parties were equally calm (0.18 vs 0.19). Since then the out-party has been roughly 0.12–0.17 angrier
-          than the in-party — and today's <em>in</em>-party (0.35) is angrier than 2017's <em>out</em>-party (0.34). The floor never resets.</p>
+        <p class="caption">Under Obama, both parties were closely matched (0.18 vs 0.19). Since then, the out-party has been 0.12–0.17 angrier
+          than the in-party, and Trump II's <em>in</em>-party (0.35) is angrier than Trump I's <em>out</em>-party (0.34). The floor never reset.</p>
       </figure>
     </div>
     <nav class="pager"><button class="prev" aria-label="Previous">‹</button><span class="count">1 / 3</span><button class="next" aria-label="Next">›</button></nav>
@@ -60,23 +63,21 @@
   <p class="chapter">Chapter 2</p>
   <h2>The seismograph</h2>
   <p class="intro">Week by week, 2011 to 2026. Hover over any point; the red fill marks weeks above the local baseline,
-    and the diamonds are the 40 biggest spikes. Notice how the blue and red lines are braided together until 2017 — and then split apart.</p>
+    and the diamonds are the 40 biggest spikes. Notice how the blue and red lines are braided together until 2017, then split apart.</p>
   <div class="chart tall" id="c-seismo"></div>
   <div class="two-col">
     <div>
       <h3>The biggest spikes</h3>
-      <p class="caption">Anger in that week relative to the surrounding three months. Four of the top five are government shutdowns.
-        Congress's most reliable source of anger is Congress.</p>
+      <p class="caption">Anger in that week relative to the surrounding three months. Four of the top five are government shutdowns.</p>
       <ol class="spikes" id="spike-list"></ol>
     </div>
     <div>
       <h3>Three kinds of spike</h3>
       <ul class="kinds">
-        <li><strong>Self-inflicted.</strong> Shutdowns, debt ceilings, sequesters, collapsing spending bills. 13 of the 40 spikes.
-          Whoever gets blamed does the yelling: <code>#SchumerShutdown</code> and <code>#RepublicanShutdown</code> trended in the same week.</li>
+        <li><strong>Fiscal deadlocks.</strong> Shutdowns, debt ceilings, sequesters, collapsing spending bills. 13 of the 40 spikes.</li>
         <li><strong>Presidential actions.</strong> Travel ban, family separation, Helsinki, executive orders, the tax bill. About 10.</li>
         <li><strong>Violence and tragedy.</strong> Orlando, Dallas &amp; Baton Rouge, George Floyd, January 6, Ukraine.
-          These are the only weeks where the two party lines converge — briefly, everyone is angry about the same thing.</li>
+          In these weeks, the two party lines converge briefly; both parties are angry about the same event.</li>
       </ul>
       <blockquote id="spike-quote"></blockquote>
     </div>
@@ -86,10 +87,10 @@
 <!-- ================= CHAPTER 3 ================= -->
 <section class="card" id="ch3">
   <p class="chapter">Chapter 3</p>
-  <h2>Anger keeps office hours</h2>
-  <p class="intro">We expected anger to follow the calendar: election season, campaign mode, the final stretch.
-    It mostly doesn't. What it follows is the clock, the recess schedule, and the news.
-    Every curve here is compared only within its own year, so the 2025 line isn't shouting over the 2012 one.</p>
+  <h2>Anger after hours</h2>
+  <p class="intro">We expected anger to follow election seasons and campaigns within a year.
+    But it mostly doesn't. It follows the clock, the recess schedule, and the news.
+    Every curve here is compared only within its own year, so that years with higher averages don't dominate those with lower averages.</p>
   <div class="carousel" data-carousel>
     <div class="slides">
       <figure class="slide">
@@ -106,16 +107,16 @@
           January has become the angriest month since 2018 (a new Congress, the State of the Union, and in 2021, the 6th).</p>
       </figure>
       <figure class="slide">
-        <figcaption class="chart-title">Eight election cycles, no build-up</figcaption>
+        <figcaption class="chart-title">Election cycles with no build-up</figcaption>
         <div class="chart taller" id="c-cycle"></div>
-        <p class="caption">Weekly anger over each two-year cycle, ending at election day (dashed line). Black is everyone; blue and red are parties.
-          There is no ramp into November in any cycle. The spikes are events — the 2013 shutdown, the 2018 shutdown, Jan 6 — not the calendar.</p>
+        <p class="caption">Weekly anger over each two-year cycle, ending at election day (dotted vertical line at week 0). The black line shows everyone; blue and red are each party.
+          There is no ramp into November in any cycle. The spikes show events: the 2013 and 2018 shutdowns and January 6.</p>
       </figure>
       <figure class="slide">
-        <figcaption class="chart-title">The final stretch is <em>calmer</em></figcaption>
+        <figcaption class="chart-title">The last four weeks are <em>calmer</em></figcaption>
         <div class="chart" id="c-final"></div>
-        <p class="caption">Mean anger in the last four weeks before election day versus the rest of that year. In six of seven elections the closing
-          weeks are calmer — members switch to hopeful campaign messaging. Only 2020 broke the pattern, and only barely.</p>
+        <p class="caption">Mean anger in the last four weeks before election day versus the rest of that year. In six of seven elections, the closing
+          weeks are calmer. Only 2020 broke the pattern.</p>
       </figure>
     </div>
     <nav class="pager"><button class="prev" aria-label="Previous">‹</button><span class="count">1 / 4</span><button class="next" aria-label="Next">›</button></nav>
@@ -125,23 +126,23 @@
 <!-- ================= CHAPTER 4: FORECAST ================= -->
 <section class="card" id="ch-forecast">
   <p class="chapter">Chapter 4</p>
-  <h2>The anger forecast</h2>
-  <p class="intro">Suppose a member of Congress is about to tweet. How well can you predict it'll be angry?
-    Overall, <span id="fc-base">29%</span> of tweets are. Knowing the party alone tells you nothing.
-    Knowing the party <em>and who's president</em> tells you a lot. Knowing the <em>person</em> makes it nearly certain.</p>
+  <h2>How predictable is an angry tweet?</h2>
+  <p class="intro">If a member of Congress is about to tweet, how well could you guess that it will be angry?
+    Overall, <span id="fc-base">29%</span> of tweets are. Knowing the party alone adds almost nothing.
+    Knowing the party and who's president shifts the odds a lot. Knowing the individual member can shift them further for some members.</p>
   <div class="carousel" data-carousel>
     <div class="slides">
       <figure class="slide">
         <figcaption class="chart-title">Each thing you learn moves the odds</figcaption>
         <div class="ladder" id="c-ladder"></div>
-        <p class="caption">Probability that a tweet is angry, given what you know. Knowing it's a Democrat tells you nothing; knowing it's a
-          Democrat <em>during Trump's second term</em> jumps the odds to 52%. The hour adds almost nothing on top. But a particular senator,
-          9-to-5, in 2025: a 90% forecast.</p>
+        <p class="caption">Probability that a tweet is angry, given what you know. Knowing the party alone adds almost nothing. Adding which party
+          holds the White House shifts the odds sharply: 52% for the party out of power in the latest era. The hour adds almost nothing on top.
+          Knowing the individual member can push the odds as high as 90% for the most predictable members.</p>
       </figure>
       <figure class="slide">
-        <figcaption class="chart-title">A forecast you can set your watch by</figcaption>
+        <figcaption class="chart-title">A case study</figcaption>
         <div class="statement" id="c-statement">
-          <p class="claim">If Patty Murray tweets before sunrise during Trump's second term,<br>it's an angry tweet.</p>
+          <p class="claim">Tweets from Patty Murray, midnight to 5 am.</p>
           <p class="attrib" id="st-attrib">— 84% of 418 tweets, midnight–5 am Pacific, Jan 2025 – Aug 2026</p>
           <div class="strip" id="st-strip"></div>
           <div class="strip-ui">
@@ -150,9 +151,8 @@
           </div>
           <div class="tweet-peek" id="st-peek">hover a dot to read the tweet</div>
         </div>
-        <p class="caption">Every dot is one of her 418 tweets sent between midnight and 5 am on her home-state clock (she's usually in Washington,
-          where it's breakfast). Red is angry, grey is not. Press play and watch them land. The calm ones are birthday wishes and tributes to colleagues;
-          the other 84% are about Medicare, shutdowns and arrests.</p>
+        <p class="caption">Every dot is one of this senator's 418 tweets sent between midnight and 5 am on the home-state clock.
+          Red is angry (an anger score above 0.5), grey is not. Press play and watch them appear: 84% are red.</p>
       </figure>
       <figure class="slide">
         <figcaption class="chart-title">The loudest people in Congress</figcaption>
